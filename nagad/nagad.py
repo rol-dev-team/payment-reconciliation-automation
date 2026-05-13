@@ -8,7 +8,7 @@ def run_nagad():
     run_nagad_244()
     run_nagad_744()
     run_nagad_066()
-    run_nagad_377()
+    # run_nagad_377()
     run_nagad_742()
 
 if __name__ == "__main__":

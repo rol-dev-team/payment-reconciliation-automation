@@ -54,7 +54,11 @@ def run(playwright: Playwright) -> None:
                 f"content-type={content_type} | body={raw_text[:500]}"
             )
 
-    browser = playwright.chromium.launch(headless=False)
+    browser = playwright.chromium.launch(
+        headless=False,
+        executable_path="/snap/bin/chromium"
+    )
+
     context = browser.new_context()
     page = context.new_page()
     page.goto(login_url)

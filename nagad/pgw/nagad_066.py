@@ -14,7 +14,11 @@ def run(playwright: Playwright) -> None:
     target_date_file = target_dt.strftime("%Y_%m_%d")
     target_day = str(target_dt.day)
 
-    browser = playwright.chromium.launch(headless=False)
+    browser = playwright.chromium.launch(
+        headless=False,
+        executable_path="/snap/bin/chromium"
+    )
+
     context = browser.new_context()
     page = context.new_page()
     page.goto(login_url)
