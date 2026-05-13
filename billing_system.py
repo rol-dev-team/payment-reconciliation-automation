@@ -18,7 +18,11 @@ download_dir.mkdir(parents=True, exist_ok=True)
 
 
 def run(playwright: Playwright) -> None:
-    browser = playwright.chromium.launch(headless=False)
+    browser = playwright.chromium.launch(
+        headless=False,
+        executable_path="/snap/bin/chromium"
+    )
+
     context = browser.new_context()
     page = context.new_page()
     page.set_default_timeout(60000)
